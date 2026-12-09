@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Iron Giant - Microsoft Iron Puzzler 2025</title>
+    <link rel="stylesheet" href="../pd2023/base-styles.css">
+    <link rel="stylesheet" href="../pd2023/print-styles.css" media="print">
+    <link rel="stylesheet" href="../../puzzlejs/puzzle.css"/>
+    <link rel="stylesheet" href="../../puzzlejs/puzzle-basic-colors.css"/>
+    <script type="text/javascript" src="../../puzzlejs/puzzle.js"></script>
+    <style>
+        .sub-puzzle { border: 2px solid black; margin: -1px; padding: 10px; }
+        .sub-puzzle .highlight { color: red; }
+        .sub-puzzle.solved { background: #d0ffd0; }
+        .sub-puzzle .sub-puzzle-header { margin-bottom: 0px; margin-block-end: 0px; }
+        .sub-puzzle .instructions { font-style: italic; margin-top: 0px; margin-block-start: 0px; }
+
+        .puzzle-entry.bat { --puzzle-cell-size: 20px; }
+
+        .puzzle-entry.belt .cogx span::before { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); content:""; width: 35px; height: 35px; border-radius: 30px; background: none; border: 2px solid #808080; z-index: -1; }
+        .puzzle-entry.belt .cog { background-image: url("gearlight.png"); background-size: 120%; background-position: center; background-repeat: no-repeat; }
+
+        .puzzle-entry.can { --puzzle-cell-size: 40px; }
+        .puzzle-entry.can .inner-cell { color:darkgreen; }
+        .puzzle-entry.can .cell.worm::before { content: ""; position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; background-size: contain; }
+        .puzzle-entry.can .cell.worm[data-path-code="2"]::before { background-image: url("worms/i-worm.png"); }
+        .puzzle-entry.can .cell.worm[data-path-code="4"]::before { background-image: url("worms/i-worm.png"); transform: rotate(90deg); }
+        .puzzle-entry.can .cell.worm[data-path-code="1"]::before { background-image: url("worms/i-worm.png"); transform: rotate(180deg); }
+        .puzzle-entry.can .cell.worm[data-path-code="8"]::before { background-image: url("worms/i-worm.png"); transform: rotate(270deg); }
+        .puzzle-entry.can .cell.worm[data-path-code="10"]::before { background-image: url("worms/r-worm.png"); }
+        .puzzle-entry.can .cell.worm[data-path-code="6"]::before { background-image: url("worms/r-worm.png"); transform: rotate(90deg); }
+        .puzzle-entry.can .cell.worm[data-path-code="5"]::before { background-image: url("worms/r-worm.png"); transform: rotate(180deg); }
+        .puzzle-entry.can .cell.worm[data-path-code="9"]::before { background-image: url("worms/r-worm.png"); transform: rotate(270deg); }
+        .puzzle-entry.can .cell.worm[data-path-code="3"]::before { background-image: url("worms/l-worm.png"); }
+        .puzzle-entry.can .cell.worm[data-path-code="12"]::before { background-image: url("worms/l-worm.png"); transform: rotate(90deg); }
+        .puzzle-entry.can .cell.notworm { background: gray; }
+
+        .puzzle-entry.chip { --puzzle-cell-size: 50px; }
+        .puzzle-entry.chip .text { font-size: 20px; text-shadow: none; }
+        .puzzle-entry.chip .cell { background: green; }
+        .puzzle-entry.chip .spoke, .puzzle-entry.chip .spoke-2 { stroke: gold; }
+        .puzzle-entry.chip .cell.digit span::before { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .puzzle-entry.chip .cell.digit span::before { content:""; width: 30px; height: 30px; border-radius: 10px; background: #cccccc; border: 2px solid black; z-index: -1; }
+
+        .puzzle-entry.clock .flex-center-col { display: flex; flex-direction: column; gap: 20px; justify-content: center; }
+        .puzzle-entry.clock { --puzzle-cell-size: 80px; }
+        .puzzle-entry.clock .puzzle-dot-zone { height: 600px; width: 600px; background-image: url("clock.png"); background-size: contain; background-position: center; background-repeat: no-repeat; }
+        .puzzle-entry.clock .puzzle-dot-line-layer line { stroke: blue; stroke-width: 10px; }
+        .puzzle-entry.clock .puzzle-dot-zone .puzzle-dot { border-color: blue; background: aqua; }
+        .puzzle-entry.clock .puzzle-dot-zone .puzzle-dot.anchor-dot { background: white; }
+        .puzzle-entry.clock .puzzle-dot-zone .puzzle-dot:hover { background: lightblue; }
+
+        .puzzle-entry.frog { --puzzle-cell-size: 50px; }
+        .puzzle-entry.frog .frog, .puzzle-entry.frog .pad, .puzzle-entry.frog .water { background-color: #b5e7ffcc; background-size: 80%; background-repeat: no-repeat; background-position: center; }
+        .puzzle-entry.frog .frog { background-image: url("frog.png"); }
+        .puzzle-entry.frog .pad { background-image: url("pad.png"); }
+
+        .puzzle-entry.hold .flex-center-col { display: flex; flex-direction: column; gap: 20px; justify-content: center; }
+        .puzzle-entry.hold .flex-center-row { display: flex; flex-direction: row; gap: 20px; justify-content: center; }
+        .puzzle-entry.hold .puzzle-toggle-item .puzzle-grid { pointer-events: none; }
+        .puzzle-entry.hold .puzzle-toggle-item.toggled .cell { background: lightgray; }
+        .puzzle-entry.hold .water { background-color: #b5e7ffcc; }
+
+        .puzzle-entry.light .wall { background-color: black; pointer-events: none; }
+        .puzzle-entry.light .wall .text { color: white; text-shadow: none; }
+        .puzzle-entry.light .cell::before { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .puzzle-entry.light .cell.no-beacon::before { content: "x"; font-size: 20px; color: red; }
+        .puzzle-entry.light .cell.beacon::before { content:""; width: 25px; height: 25px; border-radius: 25px; background: white; border: 4px solid black; }
+        .puzzle-entry.light .lit { background-color: yellow; }
+
+        .puzzle-entry.metal { --puzzle-cell-size: 50px; }
+        .puzzle-entry.metal .inner-cell { background: #bbbbbb; }
+        .puzzle-entry.metal .edge { stroke: #666666; stroke-width: 2; }
+        .puzzle-entry.metal .cell::before { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .puzzle-entry.metal .cell.no-hole::before { content: "x"; font-size: 20px; color: red; }
+        .puzzle-entry.metal .cell.hole::before, .puzzle-entry.metal .cell[data-spoke-code]:not([data-spoke-code="0"])::before { content:""; width: 15px; height: 15px; border-radius: 25px; background: #666666; border: 4px solid black; }
+        .puzzle-entry.metal .spoke { stroke-width: 4; }
+
+        .puzzle-entry.power { --puzzle-cell-size: 50px; }
+        .puzzle-entry.power .cell { background: #ffffff; }
+        .puzzle-entry.power .cell.interesting { background: #cccccc; }
+        .puzzle-entry.power .cell.interesting::after { display: none; }
+        .puzzle-entry.power .cell.rot-0 .path { transform: rotate(0deg); }
+        .puzzle-entry.power .cell.rot-90 .path { transform: rotate(90deg); }
+        .puzzle-entry.power .cell.rot-180 .path { transform: rotate(180deg); }
+        .puzzle-entry.power .cell.rot-270 .path { transform: rotate(270deg); }
+        .puzzle-entry.power .cell .path { fill: #666666; stroke: #666666; }
+        .puzzle-entry.power .cell.powered .path { fill: #ffff00; stroke: #ffff00; }
+
+        .puzzle-entry.purple { --puzzle-cell-size: 150px; }
+        .puzzle-entry.purple .cell[data-spoke-code]:not([data-spoke-code="0"]) { background-color: #ff80ff80; }
+        .puzzle-entry.purple .puzzle-grid table { background-image: url("purple.png"); background-size: contain; background-position: center; background-repeat: no-repeat; }
+        .puzzle-entry.purple .edge-base { stroke: purple; }
+        .puzzle-entry.purple .spoke { stroke: purple; }
+
+        .puzzle-entry.soap { --puzzle-cell-size: 50px; }
+        .puzzle-entry.soap .inner-cell { background: #ffffaa; }
+        .puzzle-entry.soap .edge { stroke: forestgreen; stroke-width: 4; }
+        .puzzle-entry.soap .puzzle-grid table { position: relative; }
+        .puzzle-entry.soap .puzzle-grid table::after { content:""; position: absolute; width: 100%; height: 100%; top: 0px; left: 0px; background-image: url("soap-background.svg"); background-size: contain; background-position: center; background-repeat: no-repeat; z-index: 1; pointer-events: none; ; }
+    </style>
+    <script>
+        function ensureSubPuzzleHeader(sub) {
+            if (!sub.classList.contains("sub-puzzle") || sub.querySelector("h2.sub-puzzle-header")) return;
+            sub.insertAdjacentHTML("afterbegin", "<h2 class='sub-puzzle-header'></h2>");
+            let title = sub.getAttribute("data-title");
+
+            for (let i = 0; i < title.length; i++) {
+                sub.firstElementChild.insertAdjacentHTML("beforeend", `<span>${title[i]}</span>`);
+            }
+        }
+
+        function getSubPuzzle(p) {
+            while (p && p != document.body && !(p.classList.contains("sub-puzzle"))) { p = p.parentElement; }
+            ensureSubPuzzleHeader(p);
+            return p;
+        }
+
+        document.addEventListener("DOMContentLoaded", e =>{
+            document.querySelectorAll(".puzzle-entry.can .cell.hole").forEach(cell => {
+                let u = cell.querySelector("use.path");
+                let oldHref = u.getAttribute("xlink:href");
+                u.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", oldHref.replace("#path-i", "#path-i-hole"));
+            });
+
+            document.querySelectorAll(".sub-puzzle").forEach(sub => { ensureSubPuzzleHeader(sub); });
+        });
+
+        document.addEventListener("puzzleinvalidated", async e => {
+            let sub = getSubPuzzle(e.target);
+            sub.classList.remove("solved");
+            let index = parseInt(sub.getAttribute("data-index"));
+            sub.querySelector(`.sub-puzzle-header span:nth-child(${index})`).classList.remove("highlight");
+        });
+
+        document.addEventListener("puzzlevalidated", async e => {
+            let sub = getSubPuzzle(e.target);
+            sub.classList.add("solved");
+            let index = parseInt(sub.getAttribute("data-index"));
+            sub.querySelector(`.sub-puzzle-header span:nth-child(${index})`).classList.add("highlight");
+        });
+    </script>
+</head>
+
+<body data-puzzle-page-id="iron-giant-2025" data-validators-beta-opt-in="true">
+<div class="page-div">
+    <div class="header-div">
+        <h1>
+            The Iron Giant
+        </h1>
+        <div class="byline-div">
+            Dana Young
+        </div>
+    </div>
+    <div class="content-div">
+        <div class="sub-puzzle" data-title="BAT" data-index="2">
+            <p class="instructions">Instructions <a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/pattern.html" target="_blank">here</a>.</p>
+            <div class="puzzle-entry bat" data-puzzle-id="iron-giant-bat" data-mode="nonogram" data-edge-style="dash" data-text="15x20" data-fill-classes="white black gray" data-left-clues="3|3|3|2 1|2 3|2 4|1 1 2 2|3 3|1 5|1 1 3|1 3 2|2 5|2 5|1 1 6|4 7|2 3 3|10 1|10 1|10|4 2" data-top-clues="2|3|1 2|5|4|2 2 4|6 1 3|3 1 2 4|2 2 3 4|2 1 1 5 4|2 2 1 6 3|2 2 3 5 2|6 3 6 1|2 8 3|1 1 1 2" data-outer-clue-checks="true" data-show-commands="true"></div>
+        </div>
+
+        <div class="sub-puzzle" data-title="CAN" data-index="1">
+            <p class="instructions">Instructions <a href="https://www.puzzle-thermometers.com/" target="_blank">here</a>.<br/>Note that every cell must be filled in.</p>
+            <div class="puzzle-entry can" data-puzzle-id="iron-giant-can" data-mode="notext" data-fill-classes="unknown worm notworm" data-text="6x6" data-left-clues="3|4|1|2|3|4" data-bottom-clues="1|3|4|4|4|1" data-path-style="worms/path-wormhole.svg" data-paths="a48686|18c585|84a4a4|229412|194861|8cc494" data-extra-style-classes="none hole" data-extra-styles="....1.|11....|1..1..|11..1.|.....1|...1.1" data-fill-hashes="8ebd3ee6ed0895673b04b96f196601ffb3e287e79aed998148aebba1f4d19954" data-show-commands="true"></div>
+        </div>
+
+        <div class="sub-puzzle" data-title="CLOCK" data-index="4">
+            <p class="instructions">Information <a href="https://en.wikipedia.org/wiki/Semaphore#/media/File:Semaphore_Signals_A-Z.jpg" target="_blank">here</a>.</p>
+            <div class="puzzle-entry clock" data-puzzle-id="iron-giant-clock" data-show-commands="true">
+                <div class="flex-center-col">
+                    <div class="puzzle-dot-zone" data-dots="518|512 518|210 715|295 790|495 712|690 518|770 320|690 238|502 320|300" data-dots-view-box="1000|1000"></div>
+                    <div class="puzzle-grid" style="margin: 0px auto;" data-text="...." data-mode="linear" data-text-hashes="32531e3b65f4df871e466eac646c4121ef8976a7a24be6e0c893d08a8c9fac98"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-puzzle" data-title="FROG" data-index="3">
+            <p class="instructions">Instructions <a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/tents.html" target="_blank">here</a>.<br/>Note that every cell must be filled in.</p>
+            <div class="puzzle-entry frog" data-puzzle-id="iron-giant-frog" data-mode="notext" data-text="8x8" data-fill-classes="unknown frog water" data-extra-style-classes="none pad" data-fills=".2..2.2.|.......2|.2......|..2.2...|.2....2.|....2...|........|2....2.." data-extra-styles=".1..1.1.|.......1|.1......|..1.1...|.1....1.|....1...|........|1....1.." data-right-clues="3|0|2|2|0|2|1|2" data-bottom-clues="2|2|0|2|1|1|2|2" data-fill-hashes="8fd59bfb4c00da91df30b0ccb8bac65fe6495f4daadb588db3323ed50a1731cb" data-show-commands="true"></div>
+        </div>
+
+        <div class="sub-puzzle" data-title="METAL" data-index="1">
+            <p class="instructions">Instructions <a href="https://www.puzzle-stitches.com/" target="_blank">here</a>.</p>
+            <div class="puzzle-entry metal" data-puzzle-id="iron-giant-metal" data-show-commands="true">
+                <div class="puzzle-grid" data-text="7x7" data-mode="notext" data-drag-draw-spoke="true" data-drag-paint-fill="false" data-spoke-max-directions="1" data-spoke-allowed-directions="+" data-fill-classes="none hole no-hole" data-edges="5511159|4151108|4511408|4114148|451051c|545540c|632633b" data-left-clues="3|3|2|4|4|5|5" data-top-clues="3|4|3|7|3|4|2" data-spoke-hashes="46403ede0d279ac09e3e39b6afae07e3facf1b05d3b05797514ecf2bc8817e98"></div>
+            </div>
+        </div>
+
+        <div class="sub-puzzle" data-title="PURPLE" data-index="4">
+            <p class="instructions">Instructions <a href="https://en.wikipedia.org/wiki/Rebus" target="_blank">here</a>.<br/>Mark all words that use more than one cell.</p>
+            <div class="puzzle-entry purple" data-puzzle-id="iron-giant-purple" data-show-commands="true">
+                <div class="puzzle-grid" data-text="4x3" data-mode="notext" data-drag-draw-spoke="true" data-spoke-hashes="6182d06093394a03b122ca9c8f1ce8310d29f6dcc370ef36bbe9fe5da2e50db3"></div>
+            </div>
+        </div>
+
+        <div class="sub-puzzle" data-title="BELT" data-index="3">
+            <p class="instructions">Instructions <a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/loopy.html" target="_blank">here</a>.</p>
+            <div class="puzzle-entry belt" data-puzzle-id="iron-giant-belt" data-mode="slitherlink notext" data-text="..1.3..2.2|.3...1..12|..1.3..113|13..0..1..|.21212.2.1|.213.3222.|2122...33.|222..1....|..12.1021.|.2....3.3." data-validators="edge-single-loop edge-count-in-text|single-loop cogs.js" data-show-commands="true"></div>
+        </div>
+
+        <div class="sub-puzzle" data-title="CHIP" data-index="3">
+            <p class="instructions">Instructions <a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/bridges.html" target="_blank">here</a>.</p>
+            <div class="puzzle-entry chip" data-puzzle-id="iron-giant-chip" data-mode="bridges" data-edge-style="none" data-text="1 523 1 |3 5 6  1|   1 2  |  1 2   |   3 4 1|5 1     | 2 6  3 |4  53 2 " data-extra-style-classes="none digit" data-extra-styles="1 111 1 |1 1 1  1|   1 1  |  1 1   |   1 1 1|1 1     | 1 1  1 |1  11 1 " data-show-commands="true" data-spoke-hashes="484c097637eafd49915c0e03362f345c45eb11f397bcc21ed2247f62be25ac48"></div>
+        </div>
+
+        <div class="sub-puzzle" data-title="SOAP" data-index="1">
+            <p class="instructions">Instructions <a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/galaxies.html" target="_blank">here</a>.</p>
+            <div class="puzzle-entry soap" data-puzzle-id="iron-giant-soap" data-show-commands="true">
+                <div class="puzzle-grid" data-text="7x7" data-edges="7x7" data-mode="notext" data-drag-draw-edge="true" data-edge-hashes="c6a9a0a29272cfcbc03eaf93e669d7a69fcaf9875642b5355250fc10121952bf"></div>
+            </div>
+        </div>
+
+        <div class="sub-puzzle" data-title="LIGHT" data-index="4">
+            <p class="instructions">Instructions <a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/lightup.html" target="_blank">here</a>.</p>
+            <div class="puzzle-entry light" data-puzzle-id="iron-giant-light" data-show-commands="true">
+                <div class="puzzle-grid" data-mode="notext" data-text="0.........|.....2.2..|......1...|.102......|.....0....|.0.......2|......11..|...1......|..2.1.....|1......1.." data-fill-classes="unknown beacon no-beacon" data-extra-style-classes="none wall" data-extra-styles="1.1......1|.....1.1..|......1...|.111......|1....1..1.|.1..1....1|......111.|...1......|..1.1.....|1......1.1" data-validators="light.js"></div>
+            </div>
+        </div>
+
+        <div class="sub-puzzle" data-title="POWER" data-index="4">
+            <p class="instructions">Instructions <a href="https://www.puzzle-pipes.com/" target="_blank">here</a>.</p>
+            <div class="puzzle-entry power" data-puzzle-id="iron-giant-power" data-text="10x10" data-fill-classes="rot-0 rot-90 rot-180 rot-270" data-paths="2a23e2a22a|2a33e2eeea|ae22eae2a2|ae33e2e2e2|e222aee2ea|e2ea2ae3e2|22eeeaeaa2|2ee3eeae32|aa33ea2aea|23a22a3222" data-path-style="plugs.svg" data-validators="plugs.js" data-show-commands="true"></div>
+        </div>
+
+        <div class="sub-puzzle" data-title="HOLD" data-index="4">
+            <p class="instructions">Instructions <a href="https://www.puzzle-battleships.com/" target="_blank">here</a>.<br/>Note that every cell must be filled in.</p>
+            <div class="puzzle-entry hold" data-puzzle-id="iron-giant-hold" data-show-commands="true">
+                <div class="flex-center-col">
+                    <div class="puzzle-grid" data-text="8x8" data-fill-classes="white black water" data-fills="........|........|........|........|........|..2.....|........|2........" data-left-clues="2|4|0|5|2|3|0|3" data-top-clues="4|1|3|3|3|0|4|1" data-fill-hashes="bfa4b5270c29b0f3bdf32005289edfefec08f69c7d3d4d8a137be387afb309b4"></div>
+                    <div class="puzzle-toggle-list flex-center-row" data-puzzle-id="iron-giant-hold-toggle-4">
+                        <div><div class="puzzle-grid" data-text="4x1" data-fill-classes="black" data-fills="0000"></div></div>
+                    </div>
+                    <div class="puzzle-toggle-list flex-center-row" data-puzzle-id="iron-giant-hold-toggle-3">
+                        <div><div class="puzzle-grid" data-text="3x1" data-fill-classes="black" data-fills="000"></div></div>
+                        <div><div class="puzzle-grid" data-text="3x1" data-fill-classes="black" data-fills="000"></div></div>
+                    </div>
+                    <div class="puzzle-toggle-list flex-center-row" data-puzzle-id="iron-giant-hold-toggle-2">
+                        <div><div class="puzzle-grid" data-text="2x1" data-fill-classes="black" data-fills="00"></div></div>
+                        <div><div class="puzzle-grid" data-text="2x1" data-fill-classes="black" data-fills="00"></div></div>
+                        <div><div class="puzzle-grid" data-text="2x1" data-fill-classes="black" data-fills="00"></div></div>
+                    </div>
+                    <div class="puzzle-toggle-list flex-center-row" data-puzzle-id="iron-giant-hold-toggle-1">
+                        <div><div class="puzzle-grid" data-text="1x1" data-fill-classes="black" data-fills="0"></div></div>
+                        <div><div class="puzzle-grid" data-text="1x1" data-fill-classes="black" data-fills="0"></div></div>
+                        <div><div class="puzzle-grid" data-text="1x1" data-fill-classes="black" data-fills="0"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

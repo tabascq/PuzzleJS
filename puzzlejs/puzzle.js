@@ -3052,7 +3052,10 @@ function PuzzleGrid(puzzleEntry, index, container, doGrid, isRootGrid) {
                     var validatorState = { result: 1, strict: false };
                     if (!this.validatorDataCache[v.key]) { this.validatorDataCache[v.key] = {}; }
                     var puzzleGridWrapper = new PuzzleGridWrapper(this, validatorState, this.validatorDataCache[v.key]);
-                    if (!v.description) { v.description = puzzleValidators[v.key].getDescription(puzzleGridWrapper, v.param); }
+                    if (!v.description) {
+                        if (puzzleValidators[v.key].getDescription) { v.description = puzzleValidators[v.key].getDescription(puzzleGridWrapper, v.param); }
+                        else { v.description = "N/A"; v.marker.style.display = "none"; }
+                    }
                     puzzleValidators[v.key].validate(puzzleGridWrapper, v.param);
                     if (v.marker) {
                         v.marker.classList.remove("validate-pass");

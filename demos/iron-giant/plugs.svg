@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- (c) 2026 Kenny Young -->
+<!-- This code is licensed under the MIT License. -->
+<!-- https://github.com/tabascq/PuzzleJS -->
+<svg viewBox="-10 -10 20 20" xmlns="http://www.w3.org/2000/svg">
+    <g id="path-i">
+        <path fill="none" stroke="black" stroke-width="5" d="M0,10 V0"></path>
+        <path fill="none" stroke-width="3" d="M0,10 V0"></path>
+        <path stroke="black" stroke-width="1" d="M-4,0 V7 H4 V0 z"></path>
+        <path stroke="black" stroke-width="1" d="M-6,-2 V0 H6 V-2 z"></path>
+        <path fill="none" stroke="black" stroke-width="1" d="M-2,-7 V-2"></path>
+        <path fill="none" stroke="black" stroke-width="1" d="M2,-7 V-2"></path>
+    </g>
+    <g id="path-l">
+        <path fill="none" stroke="black" stroke-width="5" d="M0,10 V-10"></path>
+        <path fill="none" stroke-width="3" d="M0,10 V-10"></path>
+    </g>
+    <g id="path-r">
+        <path fill="none" stroke="black" stroke-width="5" d="M0,10 V5 A 5 5 0 0 1 5,0 H10"></path>
+        <path fill="none" stroke-width="3" d="M0,10 V5 A 5 5 0 0 1 5,0 H10"></path>
+    </g>
+    <g id="path-t">
+        <path fill="none" stroke="black" stroke-width="5" d="M0,10 V0 M10,0 H-10"></path>
+        <path fill="none" stroke-width="3" d="M0,10 V0 M10,0 H-10"></path>
+    </g>
+    <g id="path-x">
+        <path fill="none" stroke="black" stroke-width="5" d="M0,10 V-10 M10,0 H-10"></path>
+        <path fill="none" stroke-width="3" d="M0,10 V-10 M10,0 H-10"></path>
+    </g>
+</svg>

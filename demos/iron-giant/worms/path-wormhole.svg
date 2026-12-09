@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg viewBox="-10 -10 20 20" xmlns="http://www.w3.org/2000/svg">
+    <image id="path-i" x="-10" y="-10" height="20" width="20" href="worms/i-tunnel.png"></image>
+    <image id="path-i-hole" x="-10" y="-10" height="20" width="20" href="worms/i-hole.png"></image>
+    <image id="path-l" x="-10" y="-10" height="20" width="20" href="worms/l-tunnel.png"></image>
+    <image id="path-r" x="-10" y="-10" height="20" width="20" href="worms/r-tunnel.png"></image>
+</svg>
